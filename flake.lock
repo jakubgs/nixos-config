@@ -591,7 +591,29 @@
         "nimbus-eth2": "nimbus-eth2",
         "nixos-generators": "nixos-generators",
         "nixpkgs": "nixpkgs_3",
+        "somewm": "somewm",
         "unstable": "unstable"
+      }
+    },
+    "somewm": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793244571,
+        "narHash": "sha256-MWRP4QQ1u6a8fHhtLfKm/1i99FuZnI1BUJq+/Xi/bTg=",
+        "owner": "trip-zip",
+        "repo": "somewm",
+        "rev": "fe4b52fe60459a1db96cb411fc0e2703e7c38c4e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "trip-zip",
+        "ref": "v1.4.7",
+        "repo": "somewm",
+        "type": "github"
       }
     },
     "systems": {

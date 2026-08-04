@@ -27,6 +27,10 @@
       inputs.darwin.follows = "";
       inputs.home-manager.follows = "";
     };
+    somewm = {
+      url = "github:trip-zip/somewm/v1.4.7";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nimbus-eth1 = {
       url = "git+https://github.com/status-im/nimbus-eth1?submodules=1&ref=refs/tags/v0.4.3";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -39,7 +43,7 @@
 
   outputs = {
     self, nixpkgs, unstable, hardware, comin, disko, determinate,
-    nixos-generators, agenix, nimbus-eth1, nimbus-eth2
+    nixos-generators, agenix, somewm, nimbus-eth1, nimbus-eth2
   }:
     let
       # To generate host configurations for all hosts.
@@ -60,7 +64,7 @@
               system = systemForHost hostname;
               config.allowUnfree = true;
             };
-            channels = { inherit nixpkgs unstable hardware agenix; };
+            channels = { inherit nixpkgs unstable hardware agenix somewm; };
           };
           modules = [
             agenix.nixosModules.default

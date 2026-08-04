@@ -1,18 +1,22 @@
-{ pkgs, ... }:
+{ pkgs, wrapWithFlags, ... }:
 
 {
   imports = [
-    ./awesome.nix
+    ./audio.nix
     ./bluetooth.nix
     ./clipmenu.nix
     ./dnsmasq.nix
     ./docker.nix
     ./docs.nix
+    ./fonts.nix
+    ./themes.nix
+    ./terminal.nix
+    ./keyboard.nix
     ./mime.nix
     ./music.nix
     ./network.nix
     ./physlock.nix
-    ./xserver.nix
+    ./wayland.nix
     ./yubikey.nix
   ];
 
@@ -22,19 +26,15 @@
   # System packages
   environment.systemPackages = with pkgs; [
     # Console
-    rxvt-unicode rofi w3m
-    # Xorg Tools
-    xsel libdrm xmodmap xcalib
-    # Keyboard & Mouse
-    xcape xbindkeys xclip xkbset
+    rofi w3m
     # Network
     networkmanagerapplet
     # System
     gparted
     # Audio
-    pavucontrol pamix pasystray
+    pavucontrol pamix
     # Screen
-    arandr
+    swappy brightnessctl
     # Security
     cryptsetup
     # Phone
@@ -43,16 +43,14 @@
 
   # User packages
   users.users.jakubgs.packages = with pkgs; [
-    # Desktop
-    thunar scrot flameshot
-    # Themes
-    lxappearance matcha-gtk-theme
+    thunar swaybg grim flameshot
     # Browsers
-    brave
+    (wrapWithFlags brave ["--force-device-scale-factor=1.30"])
     # Documents
     evince foliate
     # Images
-    feh qimgv gimp exiftool
+    (wrapWithFlags qimgv ["-platform" "wayland"])
+    feh gimp exiftool
     # Video
     mpv yt-dlp ffmpeg
     # Audio
@@ -65,16 +63,18 @@
     zeal
   ];
 
-  # Pipewire causes crackling
-  services.pipewire.enable = false;
-  services.pulseaudio.enable = true;
-
-  # Automatically detect screen layout changes.
-  services.autorandr.enable = true;
-
   # Fix Evolution startup errors
   services.gnome.evolution-data-server.enable = true;
 
   # Fix Gnome Apps that require dconf
   programs.dconf.enable = true;
+
+  # Necessary for go-mtpfs
+  programs.fuse = {
+    enable = true;
+    userAllowOther = true;
+  };
+  systemd.tmpfiles.rules = [
+    "L+ /bin/fusermount - - - - /run/wrappers/bin/fusermount3"
+  ];
 }
