@@ -14,6 +14,7 @@
     ../../roles/gitweb.nix
     ../../roles/nfs.nix
     ../../roles/gossa.nix
+    ../../roles/samba.nix
     ../../roles/karakeep.nix
     ../../roles/meteo.nix
     ../../roles/builder.nix
