@@ -63,18 +63,19 @@ in {
     );
   };
 
-  # User for /mnt/ania
-  users.groups.ania = {
-    gid = 1001;
-    name = "ania";
+  age.secrets."service/samba/credentials" = {
+    file = ../secrets/service/samba/credentials.age;
   };
-  users.users.ania = {
-    uid = 1001;
-    createHome = true;
-    isNormalUser = true;
-    useDefaultShell = true;
-    group = "ania";
-  };
+
+  # Set user password from Autofs credentials
+  systemd.services.samba-smbd.preStart = ''
+    credentials=${lib.escapeShellArg config.age.secrets."service/samba/credentials".path}
+    username=$(${pkgs.gnused}/bin/sed -n 's/^username=//p' "$credentials")
+    password=$(${pkgs.gnused}/bin/sed -n 's/^password=//p' "$credentials")
+    test -n "$username"; test -n "$password"
+    printf '%s\n%s\n' "$password" "$password" |
+      ${config.services.samba.package}/bin/smbpasswd -s -a "$username"
+  '';
 
   # User for /mnt/grzegorz
   users.groups.grzegorz = {

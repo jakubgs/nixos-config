@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   hostShares = {
@@ -15,7 +15,7 @@ let
       map (p: "${p} -fstype=nfs,${defaultNfsOptions} ${host}.magi.vpn:/mnt/${p}") paths
     );
 
-  defaultCifsOptions = "uid=1000,gid=1000,rw,credentials=/home/jakubgs/.smbcredentials";
+  defaultCifsOptions = "uid=1000,gid=1000,rw,credentials=${config.age.secrets."service/samba/credentials".path}";
   genCifsShare = host: paths:
     lib.concatStringsSep "\n" (
       map (p: "${p} -fstype=cifs,${defaultCifsOptions} ://${host}.magi.vpn/${p}") paths
@@ -24,10 +24,15 @@ let
   genShareConfigFile = host: shares: genFunc:
     pkgs.writeText "autofs-${host}" (genFunc host shares);
 in {
+  age.secrets."service/samba/credentials" = {
+    file = ../../secrets/service/samba/credentials.age;
+  };
+
   environment.systemPackages = with pkgs; [ cifs-utils ];
 
   services.autofs = {
     enable = true;
+    debug = false;
     timeout = 60;
     autoMaster =
       lib.concatStrings (lib.mapAttrsToList (host: shares: ''
