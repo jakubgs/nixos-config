@@ -20,6 +20,8 @@ let
     "10.100.0.12" # lilim
     "10.100.0.13" # balthasar
     "10.100.0.14" # armisael
+    "10.100.0.17" # bardiel
+    "10.100.0.18" # arael
     "10.100.0.25" # tvstick
     # Local Network
     "192.168.1.101" # caspair
