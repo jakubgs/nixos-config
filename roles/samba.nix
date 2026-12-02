@@ -39,8 +39,8 @@ in {
   environment.systemPackages = with pkgs; [ samba ];
 
   # Firewall
-  networking.firewall.allowedTCPPorts = [ 139 445 ];
-  networking.firewall.allowedUDPPorts = [ 137 138 ];
+  networking.firewall.interfaces."zt*".allowedTCPPorts = [ 139 445 ];
+  networking.firewall.interfaces."zt*".allowedUDPPorts = [ 137 138 ];
 
   # Daemon
   services.samba = {
