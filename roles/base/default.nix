@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./autofs.nix
     ./comin.nix
     ./console.nix
     ./fixes.nix
