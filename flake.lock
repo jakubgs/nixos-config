@@ -361,12 +361,12 @@
         "nixpkgsGccCompat": "nixpkgsGccCompat"
       },
       "locked": {
-        "lastModified": 1792133071,
+        "lastModified": 1796823239,
         "lfs": false,
-        "narHash": "sha256-j2kFI/1q/2r+Xul9zV09FnBYtUgPM5Vow0StRnm6hIY=",
+        "narHash": "sha256-8l5v6fVjkNBKDaRIFYMSAqQR6277G0WW2X3uaIXFFDs=",
         "ref": "stable",
-        "rev": "963756c91c19b7824cea57e7aab5857ce2c776c7",
-        "revCount": 9031,
+        "rev": "51b25eb399f41c94937527c93669affba5664332",
+        "revCount": 9230,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/status-im/nimbus-eth2"
@@ -414,11 +414,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791444235,
-        "narHash": "sha256-dzJcihXKr7CochppADFHUpFUxPsKtQ6LA4PMJwW0XU0=",
+        "lastModified": 1793211535,
+        "narHash": "sha256-7BeB7cCv9/OvODCZeeLGmc4XRpywf3DGd0K7rmJJq1c=",
         "ref": "refs/heads/master",
-        "rev": "a46d8b5e3c30a8a822225e9a81c19e63d159c2b2",
-        "revCount": 260,
+        "rev": "b6309db099a92da7b513e293b13fae28cb53a204",
+        "revCount": 261,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/status-im/nimbus-build-system"
