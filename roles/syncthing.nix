@@ -74,7 +74,8 @@ in {
       overrideFolders = true;
 
       # Use when syncing gets stuck.
-      #extraFlags = ["--reset-deltas"];
+      #extraFlags = [ "--reset-deltas" ];
+      #extraFlags = [ "--allow-newer-config" ];
 
       settings = let
         notThisHost = h: _: h != hostName;
