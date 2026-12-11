@@ -45,13 +45,16 @@ in {
   networking.firewall.interfaces."zt*".allowedUDPPorts = [ 111 2049 4000 4001 4002 ];
 
   # Daemon
-  services.nfs.server = {
-    enable = true;
-    statdPort = 4000;
-    lockdPort = 4001;
-    mountdPort = 4002;
-    # exported shares
-    exports = lib.concatStringsSep "" fsExports;
+  services.nfs = {
+    server = {
+      enable = true;
+      statdPort = 4000;
+      lockdPort = 4001;
+      mountdPort = 4002;
+      # exported shares
+      exports = lib.concatStringsSep "" fsExports;
+    };
+    settings.mountd.debug = "auth";
   };
 
   # Increase network window size
