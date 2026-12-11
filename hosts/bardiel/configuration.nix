@@ -5,23 +5,24 @@
     (modulesPath + "/profiles/hardened.nix")
     (modulesPath + "/profiles/headless.nix")
     ./hardware-configuration.nix
-    ../../roles/base
-    ../../roles/mosh.nix
-    ../../roles/syncthing.nix
-    ../../roles/metrics/prometheus.nix
     ../../roles/alertmanager.nix
-    ../../roles/grafana.nix
-    ../../roles/gitweb.nix
-    ../../roles/nfs.nix
-    ../../roles/gossa.nix
-    ../../roles/samba.nix
-    ../../roles/karakeep.nix
-    ../../roles/meteo.nix
+    ../../roles/base
     ../../roles/builder.nix
     ../../roles/cache.nix
+    ../../roles/gitweb.nix
+    ../../roles/gossa.nix
+    ../../roles/grafana.nix
     ../../roles/invidious.nix
-    ../../roles/qemu.nix
     ../../roles/iperf.nix
+    ../../roles/karakeep.nix
+    ../../roles/meteo.nix
+    ../../roles/metrics/prometheus.nix
+    ../../roles/mosh.nix
+    ../../roles/nfs.nix
+    ../../roles/qemu.nix
+    ../../roles/samba.nix
+    ../../roles/syncthing.nix
+    ../../roles/torrent.nix
   ];
 
   # Fix for GLIBC errors due to 'scudo' from hardened profile.
