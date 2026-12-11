@@ -14,6 +14,7 @@
     ../../roles/grafana.nix
     ../../roles/invidious.nix
     ../../roles/iperf.nix
+    ../../roles/jellyfin.nix
     ../../roles/karakeep.nix
     ../../roles/meteo.nix
     ../../roles/metrics/prometheus.nix
