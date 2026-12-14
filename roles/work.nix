@@ -7,7 +7,7 @@ let
   myPythonPkgs = _: with (pkgs.python3Packages); [
     ipython pip
     # Development
-    setuptools retry yapf mohawk grip pyyaml jinja2
+    setuptools retry yapf mohawk pyyaml jinja2
     # Devops
     boto3 wakeonlan gitpython pygithub python-hosts cloudflare
     (pkgs.callPackage ../pkgs/consul2.nix {})
@@ -52,7 +52,7 @@ in {
     # Utils
     jsonnet appimage-run unixtools.xxd bvi binutils-unwrapped direnv
     # Docs
-    mdbook hugo
+    mdbook go-grip
     # Communication
     weechat asciinema element-desktop telegram-desktop signal-desktop
   ];
