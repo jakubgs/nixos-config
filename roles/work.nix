@@ -7,7 +7,7 @@ let
   myPythonPkgs = _: with (pkgs.python3Packages); [
     ipython pip
     # Development
-    setuptools retry yapf mohawk pyyaml jinja2
+    setuptools requests retry yapf mohawk pyyaml jinja2
     # Devops
     boto3 wakeonlan gitpython pygithub python-hosts cloudflare
     (pkgs.callPackage ../pkgs/consul2.nix {})
