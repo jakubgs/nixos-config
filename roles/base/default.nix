@@ -30,7 +30,7 @@
     # monitoring
     htop btop iotop iftop s-tui multitail entr
     # dev tools
-    jq tmux fzf silver-searcher git
+    jq tmux fzf silver-searcher-ng git
     # hardware tools
     pciutils lm_sensors acpi pmutils usbutils dmidecode
     # networking

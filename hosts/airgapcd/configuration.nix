@@ -52,7 +52,7 @@
     # Security
     gopass pass openssl cryptsetup
     # Misc
-    git neovim fzf htop tmux silver-searcher
+    git neovim fzf htop tmux silver-searcher-ng
     # Desktop
     lxterminal rxvt-unicode rofi arandr gparted
     # System

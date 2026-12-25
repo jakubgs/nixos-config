@@ -46,8 +46,7 @@
       };
     };
 
-    # Fix 'postgresql_13 was removed' error.
-    services.postgresql.package = pkgs.postgresql_14;
+    services.postgresql.package = pkgs.postgresql_16;
 
     # Fix for random crashes dur to 'Invalid memory access'.
     # https://github.com/iv-org/invidious/issues/1439

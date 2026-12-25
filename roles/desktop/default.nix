@@ -44,9 +44,9 @@
   # User packages
   users.users.jakubgs.packages = with pkgs; [
     # Desktop
-    thunar nitrogen scrot flameshot
+    thunar scrot flameshot
     # Themes
-    lxappearance matcha-gtk-theme vimix-gtk-themes
+    lxappearance matcha-gtk-theme
     # Browsers
     brave
     # Documents
