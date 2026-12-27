@@ -56,7 +56,7 @@
     # Audio
     vorbis-tools mpg123 soundconverter pulsemixer
     # Communication
-    discord
+    (wrapWithFlags discord ["--disable-logging"])
     # Torrent
     transmission-remote-gtk
     # Coding

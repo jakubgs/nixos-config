@@ -7,8 +7,14 @@ let
   '';
 in {
   environment.systemPackages = with pkgs; [
-    grim slurp swappy foot somewm somewmUwsm swayidle swaylock pwvucontrol
-    wl-clipboard wl-gammactl wlr-randr wdisplays nwg-displays wayland xdg-utils
+    # Compositor and session
+    wayland somewm somewmUwsm swayidle swaylock xdg-utils
+    # Desktop utilities
+    foot wl-clipboard pwvucontrol
+    # Screenshots
+    grim slurp swappy
+    # Display management
+    wl-gammactl wlr-randr wdisplays nwg-displays
   ];
 
   # Fix login via swaylock.
