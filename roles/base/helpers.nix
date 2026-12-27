@@ -29,6 +29,7 @@ in {
   # Generate service that start with wayland session.
   _module.args.mkSessionUnit = description: execStart: {
     inherit description;
+    enableDefaultPath = false;
     wantedBy = [ "graphical-session.target" ];
     after = [ "graphical-session.target" ];
     partOf = [ "graphical-session.target" ];
@@ -38,7 +39,6 @@ in {
       RestartSec = 3;
     };
   };
-
 
   # Make helper function vailable in module arguments.
   # WARNING: Can cause infinite recursion errors!
