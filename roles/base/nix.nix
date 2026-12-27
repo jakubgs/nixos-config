@@ -7,7 +7,9 @@
     "commit-lockfile-summary" = true;
     "debugger-on-trace" = true;
     "fallback" = true;
-    "connect-timeout" = 5;
+    "connect-timeout" = 3;
+    "stalled-download-timeout" = 5;
+    "download-attempts" = 2;
     "warn-dirty" = false;
     "substituters" = [
       "https://cache.nixos.org/"
