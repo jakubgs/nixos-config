@@ -26,6 +26,20 @@ in {
     '';
   };
 
+  # Generate service that start with wayland session.
+  _module.args.mkSessionUnit = description: execStart: {
+    inherit description;
+    wantedBy = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    serviceConfig = {
+      ExecStart = execStart;
+      Restart = "on-failure";
+      RestartSec = 3;
+    };
+  };
+
+
   # Make helper function vailable in module arguments.
   # WARNING: Can cause infinite recursion errors!
   _module.args.secret = name: config.age.secrets."${name}".path;

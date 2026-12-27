@@ -1,8 +1,11 @@
-{ pkgs, ... }:
+{ pkgs, mkSessionUnit, ... }:
 
 let
   lock = pkgs.writeShellScript "lock" ''
     exec sudo -n ${pkgs.systemd}/bin/systemctl start physlock.service
+  '';
+  swayidleSession = pkgs.writeShellScript "swayidle-session" ''
+    exec ${pkgs.swayidle}/bin/swayidle -w timeout 600 "${lock}"
   '';
 in {
   # Lock other things too
@@ -28,4 +31,8 @@ in {
           options = [ "NOPASSWD" ]; }
       ]; }
   ];
+
+  systemd.user.services = {
+    swayidle = mkSessionUnit "Wayland idle manager" swayidleSession;
+  };
 }
