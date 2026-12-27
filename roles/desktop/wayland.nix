@@ -8,7 +8,7 @@ let
 in {
   environment.systemPackages = with pkgs; [
     # Compositor and session
-    wayland somewm somewmUwsm swayidle swaylock xdg-utils
+    wayland somewm somewmUwsm swayidle xdg-utils
     # Desktop utilities
     foot wl-clipboard pwvucontrol
     # Screenshots
@@ -16,9 +16,6 @@ in {
     # Display management
     wl-gammactl wlr-randr wdisplays nwg-displays
   ];
-
-  # Fix login via swaylock.
-  security.pam.services.swaylock = {};
 
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
