@@ -1,14 +1,14 @@
 { pkgs, ... }:
 
 let
-  lock = pkgs.writeScript "lock" ''
-    exec sudo systemctl start physlock
+  lock = pkgs.writeShellScript "lock" ''
+    exec sudo -n ${pkgs.systemd}/bin/systemctl start physlock.service
   '';
 in {
   # Lock other things too
   services.physlock = {
     enable = true;
-    allowAnyUser = true;
+    allowAnyUser = false;
     disableSysRq = false;
     muteKernelMessages = true;
     lockOn = {
@@ -19,4 +19,13 @@ in {
 
   environment.interactiveShellInit = "alias lock=${lock}";
   programs.zsh.interactiveShellInit = "alias lock=${lock}";
+
+  # Allow systemctl start without password.
+  security.sudo.extraRules = [
+    { users = [ "jakubgs" ];
+      commands = [
+        { command = "${pkgs.systemd}/bin/systemctl start physlock.service";
+          options = [ "NOPASSWD" ]; }
+      ]; }
+  ];
 }
