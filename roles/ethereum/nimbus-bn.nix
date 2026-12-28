@@ -47,7 +47,7 @@ in {
           ++ optionals (srv.geth.${cfg.network}.enable or false) (mkUrl srv.geth.${cfg.network}.authrpc.port);
       } // optionalAttrs (srv.mev-boost.enable or false) {
         payload-builder = true;
-        payload-builder-url = "http://localhost:${toString srv.mev-boost.port}";
+        payload-builder-url = ["http://localhost:${toString srv.mev-boost.port}"];
       };
     };
 
