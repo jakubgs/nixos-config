@@ -53,15 +53,15 @@
       dotfilesSh = pkgs.replaceVarsWith {
         src = ../../files/scripts/dotfiles.sh;
         isExecutable = true;
-        replacements = rec {
+        replacements = {
           sshKey = secret "service/nixos-activation/key";
           dotfilesUrl = "git@github.com:jakubgs/dotfiles.git";
           dotfilesBranch = "master";
           dotfilesFallback = pkgs.fetchFromGitHub {
             owner = "jakubgs";
             repo = "dotfiles";
-            rev = "95de4dc443b23bdc3bf622e3582d42cd5762fc0c";
-            hash = "sha256-gCtG9a6NsYFfuu9o/t0XmypGlhCZQ5yzDLzzs3kuJyI=";
+            rev = "f6cb0fc8604d048bd6b428659732d7a4d2d590c3";
+            hash = "sha256-8yq6gMA1bxfiMLwminZFLmiV5pW+CxLTYJxAF+V5rDY=";
           };
           shell = "${pkgs.bash}/bin/bash";
           inherit (pkgs) bash git openssh ncurses;

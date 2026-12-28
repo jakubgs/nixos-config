@@ -620,16 +620,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1793244571,
-        "narHash": "sha256-MWRP4QQ1u6a8fHhtLfKm/1i99FuZnI1BUJq+/Xi/bTg=",
+        "lastModified": 1794017709,
+        "narHash": "sha256-G+8p2Mz1u45b+7qjo+H9sLRy2Yv3FQ8S7rTuwhDey3E=",
         "owner": "trip-zip",
         "repo": "somewm",
-        "rev": "fe4b52fe60459a1db96cb411fc0e2703e7c38c4e",
+        "rev": "e10ba24114a57a485e40eb04512df3d82981887d",
         "type": "github"
       },
       "original": {
         "owner": "trip-zip",
-        "ref": "v1.4.7",
+        "ref": "v2.1.2",
         "repo": "somewm",
         "type": "github"
       }

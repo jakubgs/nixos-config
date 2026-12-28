@@ -28,7 +28,7 @@
       inputs.home-manager.follows = "";
     };
     somewm = {
-      url = "github:trip-zip/somewm/v1.4.7";
+      url = "github:trip-zip/somewm/v2.1.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nimbus-eth1 = {
