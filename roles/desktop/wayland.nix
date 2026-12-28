@@ -1,13 +1,17 @@
-{ pkgs, config, channels, mkSessionUnit, ... }:
+{ pkgs, lib, channels, mkSessionUnit, ... }:
 
 let
   somewm = channels.somewm.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+  foot-auto = pkgs.writeShellScriptBin "foot-auto" ''
+    ${pkgs.foot}/bin/footclient -N "$@" || exec ${pkgs.foot}/bin/foot "$@"
+  '';
 in {
   environment.systemPackages = with pkgs; [
     # Compositor and session
     wayland somewm swayidle xdg-utils
     # Desktop utilities
-    foot wl-clipboard pwvucontrol
+    foot foot-auto wl-clipboard pwvucontrol
     # Screenshots
     grim slurp swappy
     # Display management
@@ -19,19 +23,22 @@ in {
     XDG_CURRENT_DESKTOP = "somewm:X-NIXOS-SYSTEMD-AWARE";
   };
 
-  #services.displayManager.sddm = {
-  #  enable = true;
-  #  wayland.enable = true;
-  #};
-  services.displayManager.ly = {
-    enable = true;
-    x11Support = false;
-    settings = {
-      # NixOS's default xsession-wrapper runs X11-specific setup that breaks Wayland sessions.
-      setup_cmd = "${config.services.displayManager.ly.package}/etc/setup.sh";
-      clock = "%H:%M:%S";
-      hide_borders = true;
-      blank_box = true;
+  services.xserver.enable = false;
+
+  services.displayManager = {
+    sessionPackages = [ somewm ];
+    regreet = {
+      enable = true;
+      theme.name = "Adwaita-dark";
+      settings = {
+        # Warning: This can assume wrong type of session.
+        skip_selection = true;
+        GTK.application_prefer_dark_theme = true;
+        background = {
+          path = ../../files/wallpapers/default.jpg;
+          fit = "Cover";
+        };
+      };
     };
   };
 
@@ -39,11 +46,15 @@ in {
 
   programs.uwsm = {
     enable = true;
-    waylandCompositors.somewm = {
-      prettyName = "somewm";
-      comment = "somewm Wayland compositor managed by UWSM";
-      binPath = "${somewm}/bin/somewm";
-      extraArgs = [ "-s" "${pkgs.uwsm}/bin/uwsm finalize" ];
+    waylandCompositors = lib.mkForce {
+      somewm = {
+        prettyName = "somewm";
+        comment = "SomeWM managed by UWSM";
+        binPath = "${somewm}/bin/somewm";
+        extraArgs = ["-s" "${pkgs.writeShellScript "uwsm-finalize" ''
+          exec ${pkgs.uwsm}/bin/uwsm finalize
+        ''}"];
+      };
     };
   };
 
@@ -59,7 +70,6 @@ in {
   systemd.user.services = {
     foot-server    = mkSessionUnit "Foot terminal server"  "${pkgs.foot}/bin/foot --server";
     nm-applet      = mkSessionUnit "NetworkManager applet" "${pkgs.networkmanagerapplet}/bin/nm-applet --indicator";
-    #blueman-applet = mkSessionUnit "Bluetooth applet"      "${pkgs.blueman}/bin/blueman-applet";
     swaybg         = mkSessionUnit "Desktop wallpaper"     "${pkgs.swaybg}/bin/swaybg -i ${../../files/wallpapers/default.jpg} -m fill";
   };
 }
