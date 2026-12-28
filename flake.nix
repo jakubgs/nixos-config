@@ -32,7 +32,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nimbus-eth1 = {
-      url = "git+https://github.com/status-im/nimbus-eth1?submodules=1&ref=refs/tags/v0.4.3";
+      url = "git+https://github.com/status-im/nimbus-eth1?submodules=1&ref=refs/tags/v0.4.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nimbus-eth2 = {
