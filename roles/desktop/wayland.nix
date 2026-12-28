@@ -1,14 +1,11 @@
-{ pkgs, channels, mkSessionUnit, ... }:
+{ pkgs, config, channels, mkSessionUnit, ... }:
 
 let
   somewm = channels.somewm.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  somewmUwsm = pkgs.writeShellScriptBin "somewm-uwsm" ''
-    exec ${somewm}/bin/somewm -s '${pkgs.uwsm}/bin/uwsm finalize'
-  '';
 in {
   environment.systemPackages = with pkgs; [
     # Compositor and session
-    wayland somewm somewmUwsm swayidle xdg-utils
+    wayland somewm swayidle xdg-utils
     # Desktop utilities
     foot wl-clipboard pwvucontrol
     # Screenshots
@@ -19,12 +16,23 @@ in {
 
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
-    XDG_CURRENT_DESKTOP = "somewm";
+    XDG_CURRENT_DESKTOP = "somewm:X-NIXOS-SYSTEMD-AWARE";
   };
 
-  services.displayManager.sddm = {
+  #services.displayManager.sddm = {
+  #  enable = true;
+  #  wayland.enable = true;
+  #};
+  services.displayManager.ly = {
     enable = true;
-    wayland.enable = true;
+    x11Support = false;
+    settings = {
+      # NixOS's default xsession-wrapper runs X11-specific setup that breaks Wayland sessions.
+      setup_cmd = "${config.services.displayManager.ly.package}/etc/setup.sh";
+      clock = "%H:%M:%S";
+      hide_borders = true;
+      blank_box = true;
+    };
   };
 
   programs.xwayland.enable = true;
@@ -34,7 +42,8 @@ in {
     waylandCompositors.somewm = {
       prettyName = "somewm";
       comment = "somewm Wayland compositor managed by UWSM";
-      binPath = "${somewmUwsm}/bin/somewm-uwsm";
+      binPath = "${somewm}/bin/somewm";
+      extraArgs = [ "-s" "${pkgs.uwsm}/bin/uwsm finalize" ];
     };
   };
 
@@ -50,7 +59,7 @@ in {
   systemd.user.services = {
     foot-server    = mkSessionUnit "Foot terminal server"  "${pkgs.foot}/bin/foot --server";
     nm-applet      = mkSessionUnit "NetworkManager applet" "${pkgs.networkmanagerapplet}/bin/nm-applet --indicator";
-    blueman-applet = mkSessionUnit "Bluetooth applet"      "${pkgs.blueman}/bin/blueman-applet";
+    #blueman-applet = mkSessionUnit "Bluetooth applet"      "${pkgs.blueman}/bin/blueman-applet";
     swaybg         = mkSessionUnit "Desktop wallpaper"     "${pkgs.swaybg}/bin/swaybg -i ${../../files/wallpapers/default.jpg} -m fill";
   };
 }
