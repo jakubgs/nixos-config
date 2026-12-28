@@ -2,17 +2,17 @@
 
 pkgs.buildGoModule rec {
   pname = "go-ethereum";
-  version = "1.17.7";
+  version = "1.17.12";
 
   src = pkgs.fetchFromGitHub {
     owner = "ethereum";
     repo = pname;
     rev = "v${version}";
-    sha256 = "sha256-FaVO1p7eZsXQN1Ikq2CcgiugHkSyETGagZLw6hIF7to=";
+    sha256 = "sha256-NuOasPNJNLA3wi6seJtY9vwOxCTDlrbRZvcsRi0lHes=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-AsKicppcvr7xZ2sZ1pvsu8inXBRM1W3lFMlWAvV/EL0=";
+  vendorHash = "sha256-cl9ic7mBLDKipaJ9/BNO0W+RC+Lr0MD2yD3+/9CPASA=";
 
   ldflags = ["-s" "-w"];
 
