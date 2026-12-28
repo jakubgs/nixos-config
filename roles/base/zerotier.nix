@@ -13,9 +13,11 @@ in {
   # Daemon
   services.zerotierone.enable = true;
 
-  # Fix connection issues right after boot.
-  systemd.services.zerotierone.requires = [ "network-online.target" ];
-  systemd.services.zerotierone.serviceConfig.ExecStartPre = [ "${pkgs.coreutils}/bin/sleep 15" ];
+  # Start ZeroTier after networking is ready without a fixed boot-blocking delay.
+  systemd.services.zerotierone = {
+    requires = [ "network-online.target" ];
+    after = [ "network-online.target" ];
+  };
 
   # Workaround to use file as source of network name.
   systemd.services.zerotierone.preStart = ''
