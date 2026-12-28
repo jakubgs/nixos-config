@@ -9,13 +9,13 @@
     ./docker.nix
     ./docs.nix
     ./fonts.nix
-    ./themes.nix
-    ./terminal.nix
     ./keyboard.nix
     ./mime.nix
     ./music.nix
     ./network.nix
-    ./physlock.nix
+    ./swaylock.nix
+    ./terminal.nix
+    ./themes.nix
     ./wayland.nix
     ./yubikey.nix
   ];
