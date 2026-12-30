@@ -1,11 +1,13 @@
 { config, lib, ... }:
 
-{
+let
+  inherit (lib) concatMapStringsSep;
+in {
   options.karakeep = {
     enable = lib.mkOption { default = true; };
     port   = lib.mkOption { default = 8080; };
     domain = lib.mkOption { default = "notes.magi.blue"; };
-    sans   = lib.mkOption { default = [ "notes.jgs.pw" ]; };
+    sans   = lib.mkOption { default = [ "notes.magi.blue" "notes.jgs.pw" ]; };
   };
 
   config = let
@@ -18,6 +20,8 @@
         PORT = toString cfg.port;
         DISABLE_SIGNUPS = "true";
         DISABLE_NEW_RELEASE_CHECK = "true";
+        NEXTAUTH_URL = "https://${cfg.domain}";
+        AUTH_TRUSTED_ORIGINS = concatMapStringsSep "," (san: "https://${san}") cfg.sans;
       };
     };
 
@@ -30,13 +34,14 @@
     # Public Website
     services.nginx = {
       enable = true;
+      recommendedProxySettings = true;
       virtualHosts = {
         "${cfg.domain}" = {
           forceSSL = true;
           enableACME = true;
           serverAliases = cfg.sans;
           locations."/" = {
-            proxyPass = "http://localhost:${toString cfg.port}/";
+            proxyPass = "http://127.0.0.1:${toString cfg.port}/";
           };
         };
       };
