@@ -36,6 +36,7 @@ in with hosts; {
   "hosts/balthasar/syncthing/key.age"  = { publicKeys = jakubgs ++ [ balthasar ]; };
   # Other Secrets
   "hosts/users/jakubgs/pass-hash.age"  = { publicKeys = all;       };
+  "service/ssh/pubkeys-jakubgs.age"    = { publicKeys = all;       };
   "service/alertmanager/webhook.age"   = { publicKeys = all;       };
   "service/samba/credentials.age"      = { publicKeys = all;       };
   "service/grafana/pass.age"           = { publicKeys = jakubgs ++ [ bardiel ]; };
