@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ pkgs, config, lib, ... }:
 
 let
   inherit (lib) concatMapStringsSep;
@@ -23,7 +23,16 @@ in {
         NEXTAUTH_URL = "https://${cfg.domain}";
         AUTH_TRUSTED_ORIGINS = concatMapStringsSep "," (san: "https://${san}") cfg.sans;
       };
+      # Fix for: Cannot find package 'pdfjs-dist'
+      package = pkgs.karakeep.overrideAttrs (old: {
+        postFixup = builtins.replaceStrings [ ",pdfjs-dist" ] [ "" ] old.postFixup;
+      });
     };
+
+    # Missing GraphicsMagick and Ghostscript for PDF thumbnail generation.
+    systemd.services.karakeep-workers.path = with pkgs; [
+      graphicsmagick ghostscript
+    ];
 
     # LetsEncrypt
     security.acme = {
