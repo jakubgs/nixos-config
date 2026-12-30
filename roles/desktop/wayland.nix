@@ -23,7 +23,11 @@ in {
     XDG_CURRENT_DESKTOP = "somewm:X-NIXOS-SYSTEMD-AWARE";
   };
 
-  services.xserver.enable = false;
+
+  # Run legacy X11 applications under Wayland
+  programs.xwayland.enable = true;
+  # Enable IPC for desktop services, notifications and portalsp
+  services.dbus.enable = true;
 
   services.displayManager = {
     sessionPackages = [ somewm ];
@@ -42,8 +46,6 @@ in {
     };
   };
 
-  programs.xwayland.enable = true;
-
   programs.uwsm = {
     enable = true;
     waylandCompositors = lib.mkForce {
@@ -57,8 +59,6 @@ in {
       };
     };
   };
-
-  services.dbus.enable = true;
 
   xdg.portal = {
     enable = true;
