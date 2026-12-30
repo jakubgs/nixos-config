@@ -49,6 +49,12 @@
     useDHCP = true;
   };
 
+  # Enable WakeOnLan
+  networking.interfaces.enP3p49s0.wakeOnLan = {
+    enable = true;
+    policy = [ "magic" ];
+  };
+
   # Set your time zone.
   time.timeZone = "Europe/Warsaw";
 
