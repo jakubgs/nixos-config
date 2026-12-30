@@ -11,7 +11,6 @@
     ../../roles/gossa.nix
     ../../roles/samba.nix
     ../../roles/syncthing.nix
-    ../../roles/torrent.nix
     ../../roles/invidious.nix
   ];
 
