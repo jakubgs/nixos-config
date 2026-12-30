@@ -1,4 +1,4 @@
-{ pkgs, unstablePkgs, config, lib, secret, ... }:
+{ pkgs, config, lib, secret, ... }:
 
 {
   options.torrent = {
@@ -28,7 +28,7 @@
     # Daemon
     services.transmission = {
       enable = true;
-      package = unstablePkgs.transmission_4;
+      package = pkgs.transmission_4;
       openFirewall = true;
       openPeerPorts = true;
       home = cfg.torrentDir;
