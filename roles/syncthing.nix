@@ -37,7 +37,7 @@ in {
         [ "iruel"     "receiveonly" "2ZTE4DE-S7FRAY3-A4HFT3Y-DMJVYRZ-6HVRN3N-3OREQA6-YX3UVTT-ZGONAQU" ] # rock5b (broken)
         [ "gaghiel"   "receiveonly" "6MAGWIM-RKEUDJU-U2K4XCL-SQYNK5K-S3NUSCE-AQBEPNG-PYPNJBS-J5KPGQM" ] # rock5c
         [ "bardiel"   "receiveonly" "7XUPXBA-DQ7KGZD-VHWO4WI-F37BGFE-4F4NDXK-PD4PUX7-MIJLS6A-6CYA4Q5" ] # hetzner
-        [ "ramiel"    "sendreceive" "5QRC74R-RHVPOYM-53L5HXT-HNKKG44-7ZQG5NL-KMWOYMY-KEC4AFF-PDYTRA4" ] # phone
+        [ "ramiel"    "sendreceive" "ACLQOSO-WML3XSE-PW7CTXG-3ULOXYD-QOTFCBF-7NG26IX-DXHFOFK-3W7OPQT" ] # phone
       ]);
     };
   };
